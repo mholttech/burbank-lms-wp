@@ -107,15 +107,15 @@
       "matchPackageNames": [
         "simple-git"
       ],
-      "allowedVersions": "<4.0.0",
-      "description": "@wordpress/env requires simple-git 3.x CommonJS default export (including security advisories targeting 4.x)"
+      "allowedVersions": ">=4.0.0",
+      "description": "@wordpress/env 12.3 imports simple-git 4 named exports; package.json overrides keep the 4.x security line"
     },
     {
       "matchPackageNames": [
         "@simple-git/argv-parser"
       ],
-      "allowedVersions": "<3.0.0",
-      "description": "argv-parser 3.x ships with simple-git 4; wp-env stays on simple-git 3.x via package.json overrides"
+      "allowedVersions": ">=3.0.0 <4.0.0",
+      "description": "simple-git 4 calls argv-parser 3 APIs such as configKeyMatcher; argv-parser 2.x breaks wp-env startup"
     },
     {
       "matchPackageNames": [
