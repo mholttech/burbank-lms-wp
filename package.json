@@ -5,8 +5,8 @@
     "@wordpress/scripts": "^37.0.0"
   },
   "overrides": {
-    "@simple-git/argv-parser": "^2.0.1",
-    "simple-git": "^3.36.0"
+    "@simple-git/argv-parser": "^3.1.0",
+    "simple-git": "^4.0.0"
   },
   "scripts": {
     "start": "wp-scripts start --blocks-manifest --experimental-modules",
