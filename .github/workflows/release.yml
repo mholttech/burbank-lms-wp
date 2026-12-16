@@ -24,7 +24,7 @@ jobs:
     steps:
       - name: Create or update release PR and publish merged releases
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
@@ -71,7 +71,7 @@ jobs:
           test -f vendor-prefixed/autoload.php
 
       - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '26'
           cache: npm
@@ -96,7 +96,7 @@ jobs:
         run: |
           composer config --global --unset github-oauth.github.com || true
           composer config --global github-protocols https
-          wp package install wp-cli/dist-archive-command:v3.1.0
+          wp package install wp-cli/dist-archive-command:v3.2.3
 
       - name: Build installable plugin ZIP
         run: |
