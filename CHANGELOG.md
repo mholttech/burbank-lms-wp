@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.2](https://github.com/mholttech/burbank-lms-wp/compare/burbank-lms-v1.9.1...burbank-lms-v1.9.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* restore packaging and keep PHPUnit on 9.x ([#74](https://github.com/mholttech/burbank-lms-wp/issues/74)) ([5ffccbf](https://github.com/mholttech/burbank-lms-wp/commit/5ffccbffc26cacb6aa02f7cf5d659af9b04676db))
+
 ## [1.9.1](https://github.com/mholttech/burbank-lms-wp/compare/burbank-lms-v1.9.0...burbank-lms-v1.9.1) (2026-11-19)
 
 
