@@ -121,8 +121,8 @@
       "matchPackageNames": [
         "phpunit/phpunit"
       ],
-      "allowedVersions": "<12.0.0",
-      "description": "Stay on PHPUnit 9.x until yoast/phpunit-polyfills and CI are ready for PHPUnit 12+; blocks 13.x as well"
+      "allowedVersions": "<10.0.0",
+      "description": "Stay on PHPUnit 9.x. The WordPress test library still calls PHPUnit\\Util\\Test::parseTestMethodAnnotations(), which PHPUnit 10 and later removed."
     }
   ],
   "ignorePaths": [
