@@ -96,7 +96,7 @@ jobs:
         run: |
           composer config --global --unset github-oauth.github.com || true
           composer config --global github-protocols https
-          wp package install wp-cli/dist-archive-command:v3.1.0
+          wp package install wp-cli/dist-archive-command:v3.2.3
 
       - name: Build installable plugin ZIP
         run: |
