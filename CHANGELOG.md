@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/mholttech/burbank-lms-wp/compare/burbank-lms-v1.9.2...burbank-lms-v1.10.0) (2026-12-19)
+
+
+### Features
+
+* match Duty Officer Crisp Emergency Operations UI redesign ([#82](https://github.com/mholttech/burbank-lms-wp/issues/82)) ([07e5f8d](https://github.com/mholttech/burbank-lms-wp/commit/07e5f8dbfbff2a2a36f3772fe4f4fdb6b0ca2bf6))
+
 ## [1.9.2](https://github.com/mholttech/burbank-lms-wp/compare/burbank-lms-v1.9.1...burbank-lms-v1.9.2) (2026-12-16)
 
 
