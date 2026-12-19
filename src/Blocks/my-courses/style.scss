@@ -1,46 +1,70 @@
 .bfc-my-courses {
+	display: grid;
+	gap: 0.25rem;
 
 	&__stats {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 0.75rem;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.85rem;
 		list-style: none;
-		margin: 0 0 1.5rem;
+		margin: 0 0 1.25rem;
 		padding: 0;
 
 		&--no-certs {
-			grid-template-columns: repeat(3, 1fr);
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 
-		@media (max-width: 599px) {
-			grid-template-columns: repeat(2, 1fr);
+		@media (max-width: 640px) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 
 			&--no-certs {
-				grid-template-columns: repeat(2, 1fr);
+				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 		}
 	}
 
 	&__stat {
 		display: grid;
-		gap: 0.2rem;
-		padding: 0.85rem 1rem;
-		border: 1px solid var(--bfc-control-border, #d0ddd4);
-		border-radius: var(--bfc-radius, 12px);
-		background: var(--bfc-control-bg, #f2f6f3);
+		align-content: start;
+		gap: 0.35rem;
+		padding: 0.95rem 1.1rem;
+		border: 1px solid var(--bfc-control-border, #dce3df);
+		border-radius: var(--bfc-radius-panel, 10px);
+		background: var(--bfc-control-bg, #fff);
+		color: var(--bfc-control-text, #161d19);
+		box-shadow: var(--bfc-shadow-sm, 0 1px 2px rgba(16, 28, 22, 0.04));
+
+		&:first-child {
+			border-color: var(--bfc-eo-bar-border, #22583b);
+			background: linear-gradient(135deg, #163e29 0%, #1d5136 100%);
+			color: var(--bfc-eo-bar-text, #fff);
+
+			.bfc-my-courses__stat-value {
+				color: var(--bfc-eo-bar-text, #fff);
+			}
+
+			.bfc-my-courses__stat-label {
+				color: var(--bfc-eo-bar-muted, #b8d4c3);
+			}
+		}
+
+		&:nth-child(2) {
+			border-left: 3px solid var(--bfc-accent-text, #1b5e3a);
+		}
 	}
 
 	&__stat-value {
-		font-size: 1.35rem;
-		font-weight: 800;
+		font-size: 1.5rem;
+		font-weight: 700;
 		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
 	}
 
 	&__stat-label {
-		color: var(--bfc-control-muted, #556b60);
-		font-size: 0.72rem;
+		color: var(--bfc-control-muted, #526158);
+		font-size: 0.7rem;
 		font-weight: 700;
-		letter-spacing: 0.05em;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
 
@@ -50,17 +74,28 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.5rem 1rem;
-		margin: 1.5rem 0 0.75rem;
+		margin: 1.25rem 0 0.75rem;
 	}
 
 	&__section-title {
 		margin: 0;
-		font-size: 1.05rem;
-		font-weight: 800;
+		color: var(--bfc-control-text, #161d19);
+		font-size: 1.1rem;
+		font-weight: 700;
+		line-height: 1.25;
 	}
 
 	&__catalog-link {
+		color: var(--bfc-accent-text, #1b5e3a);
+		font-size: 0.875rem;
 		font-weight: 700;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+			text-underline-offset: 0.15em;
+		}
 	}
 
 	&__list {
@@ -69,30 +104,32 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
-		gap: 0.9rem;
+		gap: 0.85rem;
 	}
 
-	/* Enrolled course tile: bordered panel matching certificate cards. */
 	&__item {
 		display: grid;
 		align-content: start;
-		gap: 0.6rem;
-		padding: clamp(1.125rem, 2.5vw, 1.5rem);
-		border: 1px solid var(--bfc-control-border, #d0ddd4);
-		border-radius: var(--bfc-radius-panel, 16px);
-		background: var(--bfc-control-bg, #f2f6f3);
-		color: var(--bfc-control-text, inherit);
-		box-shadow: none;
+		gap: 0.55rem;
+		padding: 1.05rem 1.15rem;
+		border: 1px solid var(--bfc-control-border, #dce3df);
+		border-radius: var(--bfc-radius-panel, 10px);
+		background: var(--bfc-control-bg, #fff);
+		color: var(--bfc-control-text, #161d19);
+		box-shadow: var(--bfc-shadow-sm, 0 1px 2px rgba(16, 28, 22, 0.04));
+		transition: border-color 0.12s ease;
+
+		&[data-status="active"],
+		&[data-status="passed"] {
+			border-left: 3px solid var(--bfc-accent-text, #1b5e3a);
+		}
 	}
 
-	/* Theme paints plain links content-link green + underline; the course
-	   title is a card heading, so keep it in the card text color and only
-	   underline on hover/focus. `a.` + wrapper scope clears theme rules. */
 	a.bfc-my-courses__title,
 	span.bfc-my-courses__title {
-		color: var(--bfc-control-text, inherit);
-		-webkit-text-fill-color: var(--bfc-control-text, inherit);
-		font-size: 1.05rem;
+		color: var(--bfc-control-text, #161d19);
+		-webkit-text-fill-color: var(--bfc-control-text, #161d19);
+		font-size: 1rem;
 		font-weight: 700;
 		line-height: 1.3;
 		text-decoration: none;
@@ -102,15 +139,15 @@
 
 		&:link,
 		&:visited {
-			color: var(--bfc-control-text, inherit);
-			-webkit-text-fill-color: var(--bfc-control-text, inherit);
+			color: var(--bfc-control-text, #161d19);
+			-webkit-text-fill-color: var(--bfc-control-text, #161d19);
 			text-decoration: none;
 		}
 
 		&:hover,
 		&:focus-visible {
-			color: var(--bfc-pill-idle-text, #1b6540);
-			-webkit-text-fill-color: var(--bfc-pill-idle-text, #1b6540);
+			color: var(--bfc-accent-text, #1b5e3a);
+			-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
 			text-decoration: underline;
 			text-underline-offset: 0.15em;
 		}
@@ -118,8 +155,8 @@
 
 	&__meta {
 		margin: 0;
-		color: var(--bfc-control-muted, #556b60);
-		font-size: 0.9rem;
+		color: var(--bfc-control-muted, #526158);
+		font-size: 0.85rem;
 		line-height: 1.45;
 	}
 
@@ -130,8 +167,8 @@
 		justify-content: space-between;
 		gap: 0.5rem 0.75rem;
 		margin-top: 0.35rem;
-		padding-top: 0.85rem;
-		border-top: 1px solid var(--bfc-control-border, #d0ddd4);
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--bfc-control-border, #dce3df);
 	}
 
 	&__foot-left {
@@ -141,34 +178,34 @@
 	}
 
 	&__foot-status {
-		color: var(--bfc-control-muted, #556b60);
-		font-size: 0.85rem;
+		color: var(--bfc-control-muted, #526158);
+		font-size: 0.825rem;
 		font-weight: 600;
 	}
 
-	/* In-progress courses get the green primary action; finished or
-	   withdrawn courses get the quiet secondary outline (below). */
 	a.bfc-my-courses__action {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 40px;
-		padding: 0.45rem 1rem;
-		border: 1px solid transparent;
-		border-radius: var(--bfc-radius-pill, 999px);
-		background: var(--bfc-pill-active-bg, #1b6540);
+		min-height: 36px;
+		padding: 0.45rem 0.9rem;
+		border: 1px solid var(--bfc-pill-active-bg, #1b5e3a);
+		border-radius: var(--bfc-radius, 8px);
+		background: var(--bfc-pill-active-bg, #1b5e3a);
 		color: var(--bfc-pill-active-text, #fff);
 		-webkit-text-fill-color: var(--bfc-pill-active-text, #fff);
-		font-size: 0.9rem;
+		font-size: 0.85rem;
 		font-weight: 700;
 		line-height: 1.2;
 		text-decoration: none;
 		white-space: nowrap;
+		transition:
+			background-color 0.12s ease,
+			border-color 0.12s ease,
+			color 0.12s ease;
 
 		&:link,
-		&:visited,
-		&:hover,
-		&:focus-visible {
+		&:visited {
 			color: var(--bfc-pill-active-text, #fff);
 			-webkit-text-fill-color: var(--bfc-pill-active-text, #fff);
 			text-decoration: none;
@@ -176,30 +213,33 @@
 
 		&:hover,
 		&:focus-visible {
-			filter: brightness(1.08);
+			border-color: var(--bfc-pill-active-hover, #14492c);
+			background: var(--bfc-pill-active-hover, #14492c);
+			color: var(--bfc-pill-active-text, #fff);
+			-webkit-text-fill-color: var(--bfc-pill-active-text, #fff);
+			text-decoration: none;
 		}
 
 		&.is-secondary {
-			border-color: var(--bfc-control-border, #d0ddd4);
-			background: transparent;
-			color: var(--bfc-control-text, inherit);
-			-webkit-text-fill-color: var(--bfc-control-text, inherit);
+			border-color: var(--bfc-control-border-strong, #bcc8c1);
+			background: var(--bfc-control-bg, #fff);
+			color: var(--bfc-accent-text, #1b5e3a);
+			-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
 
 			&:link,
-			&:visited,
-			&:hover,
-			&:focus-visible {
-				color: var(--bfc-control-text, inherit);
-				-webkit-text-fill-color: var(--bfc-control-text, inherit);
+			&:visited {
+				color: var(--bfc-accent-text, #1b5e3a);
+				-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
 				text-decoration: none;
 			}
 
 			&:hover,
 			&:focus-visible {
-				border-color: var(--bfc-pill-active-bg, #1b6540);
-				color: var(--bfc-pill-idle-text, #1b6540);
-				-webkit-text-fill-color: var(--bfc-pill-idle-text, #1b6540);
-				filter: none;
+				border-color: var(--bfc-accent-text, #1b5e3a);
+				background: var(--bfc-accent-soft, rgba(27, 94, 58, 0.08));
+				color: var(--bfc-accent-text, #1b5e3a);
+				-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
+				text-decoration: none;
 			}
 		}
 	}
@@ -209,18 +249,18 @@
 		opacity: 0.65;
 	}
 
-	/* Status as a filled pill (cf. certificate VALID chip), not a hollow
-	   outline floating at the card edge. */
 	&__badge {
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
 		flex: none;
-		padding: 0.3rem 0.7rem;
+		min-height: 1.35rem;
+		padding: 0.1rem 0.55rem;
+		border: 1px solid transparent;
 		border-radius: var(--bfc-radius-pill, 999px);
-		background: color-mix(in srgb, var(--bfc-control-text, #1c1f23) 10%, transparent);
-		color: var(--bfc-control-text, inherit);
-		font-size: 0.78rem;
+		background: var(--bfc-pill-track, #e5ece8);
+		color: var(--bfc-pill-idle-text, #1b5e3a);
+		font-size: 0.675rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;
 		line-height: 1.2;
@@ -228,20 +268,22 @@
 		white-space: nowrap;
 
 		&[data-status="active"] {
-			background: color-mix(in srgb, var(--bfc-pill-active-bg, #1b6540) 16%, transparent);
-			color: var(--bfc-pill-idle-text, #1b6540);
+			background: var(--bfc-accent-soft, rgba(27, 94, 58, 0.08));
+			border-color: var(--bfc-success-border, #9fd0b3);
+			color: var(--bfc-accent-text, #1b5e3a);
 		}
 
 		&[data-status="passed"],
 		&[data-status="completed"] {
-			background: var(--bfc-pill-active-bg, #1b6540);
+			background: var(--bfc-pill-active-bg, #1b5e3a);
+			border-color: var(--bfc-pill-active-bg, #1b5e3a);
 			color: var(--bfc-pill-active-text, #fff);
 		}
 
 		&[data-status="withdrawn"] {
 			background: transparent;
-			color: var(--bfc-control-muted, #556b60);
-			box-shadow: inset 0 0 0 1px var(--bfc-control-border, #d0ddd4);
+			border-color: var(--bfc-control-border-strong, #bcc8c1);
+			color: var(--bfc-control-muted, #526158);
 		}
 	}
 
@@ -250,23 +292,23 @@
 		align-items: center;
 		justify-content: center;
 		flex: none;
-		min-height: 40px;
-		padding: 0;
-		border: none;
-		border-radius: 0;
+		min-height: 36px;
+		padding: 0 0.45rem;
+		border: 0;
+		border-radius: var(--bfc-radius, 8px);
 		background: transparent;
-		color: var(--bfc-control-muted, #556b60);
-		font-size: 0.85rem;
+		color: var(--bfc-danger, #b3262d);
+		font-size: 0.825rem;
 		font-weight: 600;
 		line-height: 1.2;
 		text-decoration: none;
 		cursor: pointer;
+		transition: background-color 0.12s ease;
 
 		&:hover,
 		&:focus-visible {
-			color: var(--bfc-pill-idle-text, #1b6540);
-			text-decoration: underline;
-			text-underline-offset: 0.15em;
+			background: var(--bfc-danger-soft, #fdf2f2);
+			color: var(--bfc-danger, #b3262d);
 		}
 
 		&:disabled {
@@ -276,28 +318,44 @@
 	}
 
 	&__empty {
-		padding: clamp(1.125rem, 2.5vw, 1.5rem);
-		border: 1px dashed var(--bfc-control-border, #d0ddd4);
-		border-radius: var(--bfc-radius-panel, 16px);
-		background: var(--bfc-control-bg, #f2f6f3);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.85rem 1.25rem;
+		padding: 1.15rem 1.25rem;
+		border: 1px dashed var(--bfc-control-border-strong, #bcc8c1);
+		border-radius: var(--bfc-radius-panel, 10px);
+		background: var(--bfc-control-bg, #fff);
+		color: var(--bfc-control-muted, #526158);
+
+		&[hidden] {
+			display: none;
+		}
 
 		p {
-			margin: 0 0 0.85rem;
+			margin: 0;
 		}
 	}
 
 	&__cert-valid {
-		color: var(--bfc-control-muted, #556b60);
-		font-size: 0.85rem;
+		color: var(--bfc-control-muted, #526158);
+		font-size: 0.825rem;
 		font-weight: 600;
+		font-variant-numeric: tabular-nums;
 	}
 
 	&__certificates {
-		margin-block-start: 2rem;
+		margin-block-start: 1.75rem;
 	}
 
-	&__status.is-error {
-		color: #b32d2e;
+	&__status {
+		margin: 0.5rem 0 0;
+		font-size: 0.875rem;
+
+		&.is-error {
+			color: var(--bfc-danger, #b3262d);
+		}
 	}
 }
 
@@ -305,25 +363,41 @@
  * The CERT theme paints plain links via
  * `.wp-site-blocks main a:not(.wp-block-button__link):not(.has-text-color)`
  * (specificity 0,3,2), which outranks the title rule above. Scope under
- * `.wp-site-blocks main` (0,4,2 with :link/:visited) so the card title
- * keeps the card text color instead of content-link green + underline —
- * same pattern as the CTA rules in resources/frontend/scss/app.scss.
+ * `.wp-site-blocks main` so titles, catalog links, and action buttons keep
+ * Crisp EO colors.
  */
 .wp-site-blocks main .bfc-my-courses {
 
-	a.bfc-my-courses__title {
+	a.bfc-my-courses__catalog-link {
 
 		&:link,
 		&:visited {
-			color: var(--bfc-control-text, inherit);
-			-webkit-text-fill-color: var(--bfc-control-text, inherit);
+			color: var(--bfc-accent-text, #1b5e3a);
+			-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
 			text-decoration: none;
 		}
 
 		&:hover,
 		&:focus-visible {
-			color: var(--bfc-pill-idle-text, #1b6540);
-			-webkit-text-fill-color: var(--bfc-pill-idle-text, #1b6540);
+			color: var(--bfc-accent-text, #1b5e3a);
+			-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
+			text-decoration: underline;
+		}
+	}
+
+	a.bfc-my-courses__title {
+
+		&:link,
+		&:visited {
+			color: var(--bfc-control-text, #161d19);
+			-webkit-text-fill-color: var(--bfc-control-text, #161d19);
+			text-decoration: none;
+		}
+
+		&:hover,
+		&:focus-visible {
+			color: var(--bfc-accent-text, #1b5e3a);
+			-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
 			text-decoration: underline;
 			text-underline-offset: 0.15em;
 		}
@@ -346,23 +420,13 @@
 			&:visited,
 			&:hover,
 			&:focus-visible {
-				color: var(--bfc-control-text, inherit);
-				-webkit-text-fill-color: var(--bfc-control-text, inherit);
+				color: var(--bfc-accent-text, #1b5e3a);
+				-webkit-text-fill-color: var(--bfc-accent-text, #1b5e3a);
 				text-decoration: none;
-			}
-
-			&:hover,
-			&:focus-visible {
-				color: var(--bfc-pill-idle-text, #1b6540);
-				-webkit-text-fill-color: var(--bfc-pill-idle-text, #1b6540);
 			}
 		}
 	}
 
-	/*
-	 * PressPrimer centers `.ppcert-my-certificates` with max-width; win with
-	 * the same `.wp-site-blocks main` specificity pattern as title/action.
-	 */
 	.bfc-my-courses__certificates {
 
 		.ppcert-my-certificates {
@@ -373,7 +437,7 @@
 		.ppcert-my-certificates__list {
 			display: grid;
 			grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
-			gap: 0.9rem;
+			gap: 0.85rem;
 			list-style: none;
 			margin: 0;
 			padding: 0;

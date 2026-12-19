@@ -234,7 +234,15 @@ export default function ApprovalPanel() {
 					'burbank-lms'
 				) }
 			</p>
-			<p>{ statusLabel }</p>
+			<p>
+				<span
+					className={ `bfc-admin-badge ${
+						editorial.approved ? 'is-approved' : 'is-warning'
+					}` }
+				>
+					{ statusLabel }
+				</span>
+			</p>
 			{ showApprove ? (
 				<p>
 					<Button

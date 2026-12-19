@@ -14,7 +14,7 @@ class Template {
 	 * @param string $body_html Sanitized body HTML.
 	 */
 	public static function wrap( string $title, string $body_html ): string {
-		return '<!doctype html><html><body style="margin:0;background:#f3f5f4;color:#172820;font-family:Arial,sans-serif"><div style="max-width:600px;margin:24px auto;padding:32px;background:#ffffff;border:1px solid #d5ded8;border-radius:16px"><p style="font-weight:bold;color:#315a46">Burbank LMS</p><h1 style="font-size:24px">' . esc_html( $title ) . '</h1>' . wp_kses_post( $body_html ) . '<hr><p>' . esc_html__( 'Training · Burbank LMS', 'burbank-lms' ) . '</p></div></body></html>';
+		return '<!doctype html><html><body style="margin:0;background:#f7f8f7;color:#161d19;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif"><div style="max-width:600px;margin:24px auto;padding:28px 32px;background:#ffffff;border:1px solid #dce3df;border-top:3px solid #163e29;border-radius:10px"><p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1b5e3a">Burbank LMS</p><h1 style="margin:0 0 16px;font-size:22px;line-height:1.25;color:#161d19">' . esc_html( $title ) . '</h1>' . wp_kses_post( $body_html ) . '<hr style="margin:24px 0 14px;border:0;border-top:1px solid #dce3df"><p style="margin:0;font-size:12px;color:#526158">' . esc_html__( 'Training · Burbank LMS', 'burbank-lms' ) . '</p></div></body></html>';
 	}
 
 	/** Send HTML while passing its alternative through a private removable header.

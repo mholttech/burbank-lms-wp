@@ -1,42 +1,90 @@
 /**
- * Shared LMS design tokens for portal, soft-gate, and login.
+ * Crisp Emergency Operations (EO) design tokens shared across Burbank LMS
+ * and Duty Officer (portal, soft-gate, login, blocks, and PressPrimer).
+ *
+ * Follows Burbank CERT official light/dark palette so surfaces sit cleanly
+ * inside the WordPress theme frame without heavy outer wrapper shells.
  */
 
 :root {
-	--bfc-control-bg: var(--bc-surface-card, var(--wp--preset--color--content-background, #f2f6f3));
-	--bfc-control-text: var(--wp--preset--color--content-text, #1c1f23);
-	--bfc-control-border: var(--wp--preset--color--content-border, #d0ddd4);
-	--bfc-control-muted: var(--wp--preset--color--content-muted, #556b60);
-	--bfc-pill-track: var(--wp--preset--color--brand-muted, #c5d4cb);
-	--bfc-pill-idle-text: var(--wp--preset--color--callout-green, #1b6540);
-	--bfc-pill-active-bg: var(--wp--preset--color--callout-green, #1b6540);
+	--bfc-control-bg: var(--bc-surface-card, #fff);
+	--bfc-surface-subtle: var(--bc-surface-subtle, #f4f6f5);
+	--bfc-shell-bg: var(--wp--preset--color--content-background, #f7f8f7);
+	--bfc-eo-bar: #163e29;
+	--bfc-eo-bar-border: #22583b;
+	--bfc-eo-bar-text: #fff;
+	--bfc-eo-bar-muted: #b8d4c3;
+	--bfc-control-text: var(--wp--preset--color--content-text, #161d19);
+	--bfc-control-muted: var(--wp--preset--color--content-muted, #526158);
+	--bfc-control-border: var(--wp--preset--color--content-border, #dce3df);
+	--bfc-control-border-strong: #bcc8c1;
+	--bfc-pill-track: var(--wp--preset--color--brand-muted, #e5ece8);
+	--bfc-pill-idle-text: var(--wp--preset--color--callout-green, #1b5e3a);
+	--bfc-pill-active-bg: var(--wp--preset--color--callout-green, #1b5e3a);
+	--bfc-pill-active-hover: #14492c;
 	--bfc-pill-active-text: #fff;
-	--bfc-kicker: var(--wp--preset--color--callout-green, #1b6540);
-	--bfc-radius: 12px;
-	--bfc-radius-shell: 24px;
-	--bfc-radius-panel: 16px;
+	--bfc-accent-text: var(--wp--preset--color--callout-green, #1b5e3a);
+	--bfc-accent-soft: rgba(27, 94, 58, 0.08);
+	--bfc-kicker: var(--wp--preset--color--callout-green, #1b5e3a);
+	--bfc-danger: #b3262d;
+	--bfc-danger-soft: #fdf2f2;
+	--bfc-danger-border: #eab8ba;
+	--bfc-warning: #8a5300;
+	--bfc-warning-soft: #fef9ec;
+	--bfc-warning-border: #e8cc8f;
+	--bfc-success: #1b5e3a;
+	--bfc-success-soft: #edf7f1;
+	--bfc-success-border: #9fd0b3;
+	--bfc-radius: 8px;
+	--bfc-radius-shell: 10px;
+	--bfc-radius-panel: 10px;
 	--bfc-radius-pill: 999px;
-	--bfc-panel-shadow: 0 14px 38px rgba(0, 0, 0, 0.12);
-	--bfc-shell-bg: var(--wp--preset--color--content-background, #f3f6f3);
+	--bfc-shadow-sm: 0 1px 2px rgba(16, 28, 22, 0.04);
+	--bfc-shadow-md: 0 8px 24px rgba(16, 28, 22, 0.1);
+	--bfc-shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.22);
+	--bfc-panel-shadow: var(--bfc-shadow-sm);
 	--bfc-cta-bg: var(--wp--preset--color--action-red, #c8102e);
+	--bfc-cta-hover: #a50d26;
 	--bfc-cta-text: #fff;
 }
 
 html[data-bc-theme="dark"] {
 
-	/* Prefer solid LMS dark tokens so controls stay readable even when
-	   theme presets lag behind data-bc-theme. */
-	--bfc-control-bg: #292c2a;
-	--bfc-control-text: #f6f8fc;
-	--bfc-control-border: #414b45;
-	--bfc-control-muted: #a8b8af;
-	--bfc-pill-track: #2f3833;
-	--bfc-pill-idle-text: #d5e8da;
-	--bfc-pill-active-bg: var(--wp--preset--color--callout-green, #1b6540);
+	/* Solid dark EO tokens so surfaces, badges, and controls keep WCAG AA
+	   contrast even when theme presets lag behind data-bc-theme. */
+	--bfc-control-bg: #1d211f;
+	--bfc-surface-subtle: #252b28;
+	--bfc-shell-bg: #141715;
+	--bfc-eo-bar: #153624;
+	--bfc-eo-bar-border: #24573b;
+	--bfc-eo-bar-text: #f3f6f4;
+	--bfc-eo-bar-muted: #9fc5ae;
+	--bfc-control-text: #f2f5f3;
+	--bfc-control-muted: #9aa8a0;
+	--bfc-control-border: #2e3631;
+	--bfc-control-border-strong: #424f47;
+	--bfc-pill-track: #232a26;
+	--bfc-pill-idle-text: #cde2d4;
+	--bfc-pill-active-bg: #23744b;
+	--bfc-pill-active-hover: #1c5f3d;
 	--bfc-pill-active-text: #fff;
-	--bfc-kicker: #8fbf9f;
-	--bfc-panel-shadow: 0 14px 38px rgba(0, 0, 0, 0.25);
-	--bfc-shell-bg: #1c1e1d;
+	--bfc-accent-text: #7fd1a2;
+	--bfc-accent-soft: rgba(127, 209, 162, 0.12);
+	--bfc-kicker: #7fd1a2;
+	--bfc-danger: #ff9494;
+	--bfc-danger-soft: rgba(217, 68, 68, 0.14);
+	--bfc-danger-border: rgba(255, 148, 148, 0.36);
+	--bfc-warning: #f7cb74;
+	--bfc-warning-soft: rgba(247, 203, 116, 0.12);
+	--bfc-warning-border: rgba(247, 203, 116, 0.36);
+	--bfc-success: #7fd1a2;
+	--bfc-success-soft: rgba(127, 209, 162, 0.12);
+	--bfc-success-border: rgba(127, 209, 162, 0.36);
+	--bfc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+	--bfc-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+	--bfc-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.6);
+	--bfc-panel-shadow: var(--bfc-shadow-sm);
 	--bfc-cta-bg: var(--wp--preset--color--action-red, #c8102e);
+	--bfc-cta-hover: #a50d26;
 	--bfc-cta-text: #fff;
 }

@@ -119,12 +119,22 @@ class Admin {
 		$asset = require $file;
 		wp_enqueue_script( $entry, BURBANK_LMS_URL . 'build/' . $entry . '.js', $asset['dependencies'], $asset['version'], true );
 		wp_enqueue_style( $entry, BURBANK_LMS_URL . 'build/' . $entry . '.css', array( 'wp-components' ), $asset['version'] );
+		$timezone = wp_timezone_string();
+		if ( '' === $timezone || str_starts_with( $timezone, '+' ) || str_starts_with( $timezone, '-' ) ) {
+			$timezone = 'UTC';
+		}
 		wp_localize_script(
 			$entry,
 			'burbankLmsTraining',
 			array(
-				'restUrl' => rest_url( 'burbank-lms/v1/training' ),
-				'nonce'   => wp_create_nonce( 'wp_rest' ),
+				'restUrl'     => rest_url( 'burbank-lms/v1/training' ),
+				'nonce'       => wp_create_nonce( 'wp_rest' ),
+				'coursesUrl'  => admin_url( 'edit.php?post_type=bfc_course' ),
+				'invitesUrl'  => admin_url( 'edit.php?post_type=bfc_course&page=burbank-lms-site-invites' ),
+				'learnersUrl' => admin_url( 'edit.php?post_type=bfc_course&page=burbank-lms-learners' ),
+				'isStaging'   => in_array( wp_get_environment_type(), array( 'staging', 'local' ), true ),
+				'timezone'    => $timezone,
+				'serverNow'   => time(),
 			)
 		);
 	}

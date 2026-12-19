@@ -275,6 +275,11 @@ class Burbank_LMS {
 			WP_Filesystem();
 		}
 
+		if ( ! class_exists( 'WP_Filesystem_Direct', false ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-base.php'; // @phpstan-ignore requireOnce.fileNotFound
+			require_once ABSPATH . 'wp-admin/includes/class-wp-filesystem-direct.php'; // @phpstan-ignore requireOnce.fileNotFound
+		}
+
 		$filesystem = new \WP_Filesystem_Direct( false );
 
 		$asset_file = BURBANK_LMS_PATH . "/build/{$entry}.asset.php";

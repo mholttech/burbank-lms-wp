@@ -1,10 +1,126 @@
+/**
+ * Shared Crisp Emergency Operations (EO) admin design tokens and primitives.
+ *
+ * Mirrors Duty Officer wp-admin styling across Training management screens
+ * and the Course block-editor sidebar.
+ */
+
 @mixin training-kit {
-	--bfc-admin-border: #d5ddd8;
-	--bfc-admin-ink: #172820;
-	--bfc-admin-muted: #f3f6f4;
+	--bfc-admin-surface: #fff;
+	--bfc-admin-surface-subtle: #f4f6f5;
+	--bfc-admin-eo-bar: #163e29;
+	--bfc-admin-eo-bar-border: #22583b;
+	--bfc-admin-ink: #161d19;
+	--bfc-admin-muted: #526158;
+	--bfc-admin-border: #dce3df;
+	--bfc-admin-border-strong: #bcc8c1;
+	--bfc-admin-accent: #1b5e3a;
+	--bfc-admin-accent-hover: #14492c;
+	--bfc-admin-accent-text: #1b5e3a;
+	--bfc-admin-accent-soft: rgba(27, 94, 58, 0.08);
+	--bfc-admin-inverse: #fff;
+	--bfc-admin-danger: #b3262d;
+	--bfc-admin-danger-soft: #fdf2f2;
+	--bfc-admin-danger-border: #eab8ba;
+	--bfc-admin-warning: #8a5300;
+	--bfc-admin-warning-soft: #fef9ec;
+	--bfc-admin-warning-border: #e8cc8f;
+	--bfc-admin-success: #144d2d;
+	--bfc-admin-success-soft: #edf7f1;
+	--bfc-admin-success-border: #9fd0b3;
+	--bfc-admin-radius: 8px;
+	--bfc-admin-radius-panel: 10px;
+	--bfc-admin-radius-pill: 999px;
+	--bfc-admin-shadow-sm: 0 1px 2px rgba(16, 28, 22, 0.04);
+	--bfc-admin-shadow-md: 0 8px 24px rgba(16, 28, 22, 0.1);
+	--bfc-admin-shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.22);
+
+	:is(button, input, select, textarea, a):focus-visible {
+		outline: 2px solid var(--bfc-admin-accent);
+		outline-offset: 2px;
+	}
+
+	:is(
+		.components-text-control__input,
+		.components-select-control__input,
+		.components-textarea-control__input
+	) {
+		min-height: 36px;
+		border: 1px solid var(--bfc-admin-border-strong);
+		border-radius: var(--bfc-admin-radius);
+		background: var(--bfc-admin-surface);
+		color: var(--bfc-admin-ink);
+		box-shadow: none;
+		font-size: 13.5px;
+	}
+
+	.components-input-control__container {
+		border-radius: var(--bfc-admin-radius);
+	}
+
+	.components-input-control__backdrop {
+		border-color: var(--bfc-admin-border-strong) !important;
+		border-radius: var(--bfc-admin-radius) !important;
+	}
 
 	.components-button {
-		border-radius: 6px;
+		border-radius: var(--bfc-admin-radius);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.components-button:not(.is-link):not(.has-icon) {
+		min-height: 36px;
+	}
+
+	.components-button.is-primary:not(.is-destructive):not(:disabled) {
+		background: var(--bfc-admin-accent);
+		border-color: var(--bfc-admin-accent);
+		color: var(--bfc-admin-inverse);
+
+		&:hover,
+		&:focus-visible {
+			background: var(--bfc-admin-accent-hover);
+			border-color: var(--bfc-admin-accent-hover);
+			color: var(--bfc-admin-inverse);
+		}
+	}
+
+	.components-button.is-secondary:not(.is-destructive) {
+		border: 1px solid var(--bfc-admin-border-strong);
+		background: var(--bfc-admin-surface);
+		color: var(--bfc-admin-ink);
+		box-shadow: none;
+
+		&:hover:not(:disabled),
+		&:focus-visible:not(:disabled) {
+			border-color: var(--bfc-admin-accent);
+			background: var(--bfc-admin-accent-soft);
+			color: var(--bfc-admin-accent-text);
+		}
+	}
+
+	.components-button.is-tertiary:not(.is-destructive) {
+		color: var(--bfc-admin-accent-text);
+		background: transparent;
+		box-shadow: none;
+
+		&:hover:not(:disabled),
+		&:focus-visible:not(:disabled) {
+			background: var(--bfc-admin-accent-soft);
+			color: var(--bfc-admin-accent-text);
+		}
+	}
+
+	.components-button.is-tertiary.is-destructive {
+		color: var(--bfc-admin-danger);
+		background: transparent;
+		box-shadow: none;
+
+		&:hover:not(:disabled) {
+			background: var(--bfc-admin-danger-soft);
+			color: var(--bfc-admin-danger);
+		}
 	}
 
 	table {
@@ -12,20 +128,76 @@
 
 		th,
 		td {
-			padding: 12px;
+			padding: 10px 12px;
 			border-bottom: 1px solid var(--bfc-admin-border);
 			text-align: left;
-			vertical-align: top;
+			vertical-align: middle;
 		}
 
 		th {
-			background: var(--bfc-admin-muted);
-			font-weight: 600;
+			background: var(--bfc-admin-surface-subtle);
+			color: var(--bfc-admin-muted);
+			font-size: 11.5px;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
 		}
 	}
 
 	.components-notice {
-		margin: 12px 0;
-		border-radius: 6px;
+		margin: 0 0 14px;
+		border-radius: var(--bfc-admin-radius);
+	}
+
+	.bfc-admin-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		padding: 2px 9px;
+		border: 1px solid var(--bfc-admin-border-strong);
+		border-radius: var(--bfc-admin-radius-pill);
+		background: var(--bfc-admin-surface-subtle);
+		color: var(--bfc-admin-muted);
+		font-size: 11.5px;
+		font-weight: 600;
+		line-height: 1.4;
+		white-space: nowrap;
+
+		&.is-active,
+		&.is-granted,
+		&.is-verified,
+		&.is-approved,
+		&.is-completed {
+			background: var(--bfc-admin-success-soft);
+			border-color: var(--bfc-admin-success-border);
+			color: var(--bfc-admin-success);
+		}
+
+		&.is-revoked,
+		&.is-suspended {
+			background: var(--bfc-admin-danger-soft);
+			border-color: var(--bfc-admin-danger-border);
+			color: var(--bfc-admin-danger);
+		}
+
+		&.is-warning,
+		&.is-pending {
+			background: var(--bfc-admin-warning-soft);
+			border-color: var(--bfc-admin-warning-border);
+			color: var(--bfc-admin-warning);
+		}
+
+		&.is-staging {
+			background: #eaf2f8;
+			background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 8%, #fff);
+			border-color: var(--wp-admin-theme-color, #2271b1);
+			color: #1e1e1e;
+		}
+
+		&.is-inactive {
+			background: var(--bfc-admin-surface-subtle);
+			border-color: var(--bfc-admin-border);
+			color: var(--bfc-admin-muted);
+		}
 	}
 }
