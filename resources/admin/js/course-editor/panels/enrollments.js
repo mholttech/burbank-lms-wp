@@ -31,6 +31,16 @@ function userLabel( row ) {
 	return `#${ id }`;
 }
 
+function enrollmentStatusTone( status ) {
+	if ( status === 'completed' || status === 'active' ) {
+		return 'is-active';
+	}
+	if ( status === 'withdrawn' ) {
+		return 'is-inactive';
+	}
+	return 'is-pending';
+}
+
 /**
  * Format a nullable datetime cell.
  *
@@ -256,7 +266,15 @@ export default function EnrollmentsPanel() {
 									key={ `${ row.user_id }-${ row.enrolled_at }` }
 								>
 									<td>{ userLabel( row ) }</td>
-									<td>{ row.status }</td>
+									<td>
+										<span
+											className={ `bfc-admin-badge ${ enrollmentStatusTone(
+												row.status
+											) }` }
+										>
+											{ row.status }
+										</span>
+									</td>
 									<td>{ row.source }</td>
 									<td>{ cellDate( row.enrolled_at ) }</td>
 									<td>{ cellDate( row.quiz_passed_at ) }</td>

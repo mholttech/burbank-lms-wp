@@ -1,17 +1,16 @@
 @use "training-kit" as kit;
 
 /**
- * Course block-editor sidebar styles.
+ * Course block-editor sidebar styles aligned with Crisp EO admin primitives.
  */
 
 .burbank-lms-course-sidebar {
-
 	@include kit.training-kit;
 
 	.burbank-lms-course-sidebar__panel {
 
 		.components-base-control {
-			margin-bottom: 16px;
+			margin-bottom: 14px;
 		}
 
 		.components-base-control:last-child {
@@ -20,6 +19,7 @@
 
 		.components-base-control__help {
 			margin-bottom: 0;
+			color: var(--bfc-admin-muted);
 		}
 
 		.components-notice {
@@ -28,11 +28,32 @@
 
 		details {
 			margin-top: 12px;
+			padding: 10px 12px;
+			border: 1px solid var(--bfc-admin-border);
+			border-radius: var(--bfc-admin-radius);
+			background: var(--bfc-admin-surface-subtle);
+
+			summary {
+				cursor: pointer;
+				font-size: 12.5px;
+				font-weight: 700;
+				color: var(--bfc-admin-ink);
+			}
+
+			ul {
+				margin: 8px 0 0;
+				padding-left: 16px;
+				color: var(--bfc-admin-muted);
+				font-size: 12px;
+			}
 		}
 
 		.burbank-lms-course-sidebar__table-scroll {
 			overflow-x: auto;
-			margin-top: 8px;
+			margin-top: 10px;
+			border: 1px solid var(--bfc-admin-border);
+			border-radius: var(--bfc-admin-radius);
+			background: var(--bfc-admin-surface);
 		}
 
 		.burbank-lms-course-sidebar__table {
@@ -42,14 +63,23 @@
 
 			th,
 			td {
-				padding: 8px;
+				padding: 8px 10px;
 				border-bottom: 1px solid var(--bfc-admin-border);
 				text-align: left;
 				white-space: nowrap;
 			}
 
 			th {
-				font-weight: 600;
+				background: var(--bfc-admin-surface-subtle);
+				color: var(--bfc-admin-muted);
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+			}
+
+			tbody tr:last-child td {
+				border-bottom: 0;
 			}
 		}
 	}

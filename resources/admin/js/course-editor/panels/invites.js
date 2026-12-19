@@ -58,6 +58,13 @@ function isInviteActive( invite ) {
 	return useCount < Number( invite.max_uses );
 }
 
+function inviteStatusTone( invite ) {
+	if ( invite?.revoked_at ) {
+		return 'is-revoked';
+	}
+	return isInviteActive( invite ) ? 'is-active' : 'is-inactive';
+}
+
 /**
  * Status label for a list row.
  *
@@ -418,7 +425,15 @@ export default function InvitesPanel() {
 									<td>{ invite.kind }</td>
 									<td>{ formatUses( invite ) }</td>
 									<td>{ invite.bound_email || '—' }</td>
-									<td>{ inviteStatus( invite ) }</td>
+									<td>
+										<span
+											className={ `bfc-admin-badge ${ inviteStatusTone(
+												invite
+											) }` }
+										>
+											{ inviteStatus( invite ) }
+										</span>
+									</td>
 									<td>
 										{ invite.revoked_at ? (
 											'—'

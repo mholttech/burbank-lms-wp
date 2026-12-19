@@ -170,29 +170,48 @@ class Shell {
 			$actions_html = $this->render_actions_list( $actions );
 		}
 
+		$admin_html = '';
+		// phpcs:ignore WordPress.WP.Capabilities.Unknown -- Plugin capabilities registered by Capabilities.
+		if ( current_user_can( 'enroll_bfc_courses' ) || current_user_can( 'edit_bfc_courses' ) ) {
+			$admin_html = sprintf(
+				'<p class="bfc-portal__admin-link"><a href="%1$s">%2$s</a></p>',
+				esc_url( admin_url( 'edit.php?post_type=bfc_course' ) ),
+				esc_html__( 'Administration', 'burbank-lms' )
+			);
+		}
+
+		$header_meta = '';
+		if ( '' !== $actions_html || '' !== $admin_html ) {
+			$header_meta = sprintf(
+				'<div class="bfc-portal__header-meta">%1$s%2$s</div>',
+				$actions_html,
+				$admin_html
+			);
+		}
+
 		$user      = get_userdata( $user_id );
 		$display   = ( $user instanceof \WP_User && '' !== $user->display_name ) ? $user->display_name : __( 'Learner', 'burbank-lms' );
 		$lede      = $this->lede_for_current( $current );
 		$title_tag = ( 'course' === $current ) ? 'p' : 'h1';
 		$header    = sprintf(
-			'<header class="bfc-portal__header"><p class="bfc-portal__kicker">%1$s</p><%2$s class="bfc-portal__title">%3$s</%2$s><p class="bfc-portal__lede">%4$s</p></header>',
-			esc_html__( 'Training', 'burbank-lms' ),
+			'<header class="bfc-portal__header"><div class="bfc-portal__header-copy"><p class="bfc-portal__kicker">%1$s</p><%2$s class="bfc-portal__title">%3$s</%2$s><p class="bfc-portal__lede">%4$s</p></div>%5$s</header>',
+			esc_html__( 'Training Portal', 'burbank-lms' ),
 			$title_tag,
 			esc_html( $display ),
-			esc_html( $lede )
+			esc_html( $lede ),
+			$header_meta
 		);
 		$aria      = esc_attr( $this->navigation_label( $items ) );
 		$nav       = sprintf(
-			'<nav class="bfc-shell" aria-label="%1$s">%2$s%3$s</nav>',
+			'<nav class="bfc-shell" aria-label="%1$s">%2$s</nav>',
 			$aria,
-			$nav_list,
-			$actions_html
+			$nav_list
 		);
 
 		return sprintf(
 			'<section class="bfc-portal">%1$s%2$s</section>',
-			$header,
-			$nav
+			$nav,
+			$header
 		);
 	}
 

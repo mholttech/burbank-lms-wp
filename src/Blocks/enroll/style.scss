@@ -1,9 +1,10 @@
 .bfc-enroll {
-	padding: clamp(1rem, 2vw, 1.5rem);
-	border: 1px solid var(--bfc-control-border, #c3c4c7);
-	border-radius: var(--bfc-radius-panel, 16px);
+	padding: 1.05rem 1.2rem;
+	border: 1px solid var(--bfc-control-border, #dce3df);
+	border-radius: var(--bfc-radius-panel, 10px);
 	background: var(--bfc-control-bg, #fff);
-	color: var(--bfc-control-text, inherit);
+	color: var(--bfc-control-text, #161d19);
+	box-shadow: var(--bfc-shadow-sm, 0 1px 2px rgba(16, 28, 22, 0.04));
 
 	&__foot {
 		display: flex;
@@ -14,30 +15,44 @@
 	}
 
 	&__badge {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.35rem;
 		margin: 0;
-		padding: 0.25rem 0.6rem;
-		border-radius: 999px;
-		background: var(--wp--preset--color--content-border, #c3c4c7);
-		font-size: 0.9em;
-		font-weight: 600;
+		padding: 0.1rem 0.55rem;
+		border: 1px solid var(--bfc-control-border-strong, #bcc8c1);
+		border-radius: var(--bfc-radius-pill, 999px);
+		background: var(--bfc-surface-subtle, #f4f6f5);
+		color: var(--bfc-control-text, #161d19);
+		font-size: 0.675rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		line-height: 1.2;
+		text-transform: uppercase;
 	}
 
 	&__badge--enrolled {
-		background: color-mix(in srgb, var(--wp--preset--color--vivid-green-cyan, #00d084) 25%, transparent);
+		background: var(--bfc-accent-soft, rgba(27, 94, 58, 0.08));
+		border-color: var(--bfc-success-border, #9fd0b3);
+		color: var(--bfc-accent-text, #1b5e3a);
 	}
 
 	&__badge--invite {
-		background: color-mix(in srgb, var(--wp--preset--color--luminous-vivid-orange, #ff6900) 22%, transparent);
+		background: var(--bfc-warning-soft, #fef9ec);
+		border-color: var(--bfc-warning-border, #e8cc8f);
+		color: var(--bfc-warning, #8a5300);
 	}
 
 	&__badge--open {
 		padding: 0;
+		border: 0;
 		border-radius: 0;
 		background: transparent;
-		color: var(--bfc-control-muted, #556b60);
-		font-size: 0.85rem;
+		color: var(--bfc-control-muted, #526158);
+		font-size: 0.825rem;
 		font-weight: 600;
+		letter-spacing: normal;
+		text-transform: none;
 	}
 
 	&__form {
@@ -51,6 +66,14 @@
 		display: grid;
 		gap: 0.35rem;
 		margin: 0;
+
+		label {
+			color: var(--bfc-control-text, #161d19);
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+		}
 	}
 
 	&__actions {
@@ -59,11 +82,16 @@
 
 	input[type="text"],
 	select {
-		min-height: 46px;
-		border-radius: 6px;
+		min-height: 40px;
+		border-radius: var(--bfc-radius, 8px);
 	}
 
-	&__status.is-error {
-		color: #b32d2e;
+	&__status {
+		margin: 0.5rem 0 0;
+		font-size: 0.875rem;
+
+		&.is-error {
+			color: var(--bfc-danger, #b3262d);
+		}
 	}
 }
